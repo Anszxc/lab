@@ -1,0 +1,13 @@
+def is_subset(larger, smaller):
+    hash_set = set(larger)
+
+    for item in smaller:
+        if item not in hash_set:
+            return False
+
+    return True
+
+
+print("Задача A:")
+print(is_subset(["a", "b", "c", "d", "e", "f"], ["b", "d", "f"]))
+print(is_subset(["a", "b", "c", "d", "e", "f"], ["b", "d", "f", "h"]))
