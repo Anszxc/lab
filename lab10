@@ -1,0 +1,80 @@
+test_cases_houses = [
+    [1, 2, 3, 1],
+    [2, 7, 9, 3, 1],
+    [2, 1, 1, 2],
+    [0],
+    [100, 1, 1, 100]
+]
+
+print("Задача 1. Ограбление домов")
+
+for houses in test_cases_houses:
+    n = len(houses)
+    if n == 0:
+        print(f"Дома: {houses} -> Макс. сумма: 0")
+        continue
+    if n == 1:
+        print(f"Дома: {houses} -> Макс. сумма: {houses[0]}")
+        continue
+
+    dp = [0] * n
+    dp[0] = houses[0]
+    dp[1] = max(houses[0], houses[1])
+
+    for i in range(2, n):
+        dp[i] = max(dp[i - 1], dp[i - 2] + houses[i])
+
+    print(f"Дома: {houses} -> Макс. сумма: {dp[-1]}")
+
+print()
+
+test_cases_grid = [
+    (3, 7),
+    (3, 2),
+    (1, 1),
+    (2, 2),
+    (7, 3)
+]
+
+print("Задача 2 Уникальные пути в сетке")
+print("-" * 50)
+
+for m, n in test_cases_grid:
+    dp = [[0] * n for _ in range(m)]
+
+    for j in range(n):
+        dp[0][j] = 1
+
+    for i in range(m):
+        dp[i][0] = 1
+
+    for i in range(1, m):
+        for j in range(1, n):
+            dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+
+    print(f"Сетка {m}x{n} -> Уникальных путей: {dp[m - 1][n - 1]}")
+
+print()
+
+test_cases_coins = [
+    ([1, 2, 5], 11),
+    ([2], 3),
+    ([1], 0),
+    ([1, 5, 10], 23),
+    ([2, 5, 10], 14)
+]
+
+print("Задача 3. Размен монет")
+print("-" * 50)
+
+for coins, amount in test_cases_coins:
+    dp = [amount + 1] * (amount + 1)
+    dp[0] = 0
+
+    for i in range(1, amount + 1):
+        for coin in coins:
+            if i - coin >= 0:
+                dp[i] = min(dp[i], dp[i - coin] + 1)
+
+    result = dp[amount] if dp[amount] <= amount else -1
+    print(f"Монеты: {coins}, Сумма: {amount} -> Мин. монет: {result}")
