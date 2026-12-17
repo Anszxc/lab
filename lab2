@@ -1,0 +1,235 @@
+import random
+import time
+
+
+def generate_products(n):
+    products = []
+
+    for i in range(n):
+        product = {
+            "id": random.randint(1, 10000000),
+            "name": "Товар" + str(i)
+        }
+
+        products.append(product)
+
+    random.shuffle(products)
+
+    return products
+
+
+def bubble_sort(products):
+    arr = products.copy()
+
+    n = len(arr)
+
+    for i in range(n):
+        for j in range(0, n - i - 1):
+
+            if arr[j]["id"] > arr[j + 1]["id"]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+
+    return arr
+
+
+def selection_sort(products):
+    arr = products.copy()
+
+    n = len(arr)
+
+    for i in range(n):
+        min_index = i
+
+        for j in range(i + 1, n):
+            if arr[j]["id"] < arr[min_index]["id"]:
+                min_index = j
+
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+
+    return arr
+
+
+def quick_sort(products):
+
+    if len(products) <= 1:
+        return products
+
+    pivot = products[len(products) // 2]["id"]
+
+    left = []
+    middle = []
+    right = []
+
+    for product in products:
+        if product["id"] < pivot:
+            left.append(product)
+        elif product["id"] > pivot:
+            right.append(product)
+        else:
+            middle.append(product)
+
+    return quick_sort(left) + middle + quick_sort(right)
+
+
+def times(sort_function, products):
+
+    start = time.perf_counter()
+
+    result = sort_function(products)
+
+    end = time.perf_counter()
+
+    return result, end - start
+
+
+
+products = generate_products(1000000)
+
+print("Количество товаров:", len(products))
+
+print("\nПервые 5 товаров ДО сортировки:")
+for product in products[:5]:
+    print(product)
+
+
+
+test_products = products[:10000]
+
+
+result, time_bubble = times(bubble_sort, test_products)
+
+print("\nBubble Sort:")
+print("Время:", time_bubble, "секунд")
+
+
+result, time_selection = times(selection_sort, test_products)
+
+print("\nSelection Sort:")
+print("Время:", time_selection, "секунд")
+
+
+result, time_quick = times(quick_sort, products)
+
+print("\nQuick Sort:")
+print("Время:", time_quick, "секунд")
+
+
+print("\n==========================================")
+print("ИТОГОВАЯ ТАБЛИЦА")
+print("==========================================")
+
+print("Алгоритм          Количество       Время")
+print(f"Bubble Sort       10000          {time_bubble:.5f} сек")
+print(f"Selection Sort    10000          {time_selection:.5f} сек")
+print(f"Quick Sort        1000000          {time_quick:.5f} сек")
+print("Вывод: Quick Sort самая быстрая, особенно для большого количества данных")
+
+
+
+def counting_sort_statuses(logs):
+
+    count = [0] * 500
+
+    for log in logs:
+        status = log["status"]
+        count[status - 100] += 1
+
+    result = []
+
+    for i in range(500):
+        status = i + 100
+
+        for j in range(count[i]):
+            result.append(status)
+
+    return result
+
+
+logs = [
+    {"ip": "192.168.1.1", "status": 200},
+    {"ip": "10.0.0.1", "status": 404},
+    {"ip": "192.168.1.2", "status": 500},
+    {"ip": "10.0.0.5", "status": 200},
+    {"ip": "10.0.0.10", "status": 404},
+    {"ip": "192.168.1.3", "status": 200}
+]
+
+sorted_statuses = counting_sort_statuses(logs)
+
+print("\nHTTP-статусы после Counting Sort:")
+print(sorted_statuses)
+
+
+def ip_to_number(ip):
+    parts = ip.split(".")
+
+    number = 0
+
+    for part in parts:
+        number = number * 256 + int(part)
+
+    return number
+
+
+def number_to_ip(number):
+
+    a = (number >> 24) & 255
+    b = (number >> 16) & 255
+    c = (number >> 8) & 255
+    d = number & 255
+
+    return f"{a}.{b}.{c}.{d}"
+
+
+def radix_sort_ips(ips):
+
+    numbers = []
+
+    for ip in ips:
+        numbers.append(ip_to_number(ip))
+
+    for shift in [0, 8, 16, 24]:
+
+        output = [0] * len(numbers)
+        count = [0] * 256
+
+        for number in numbers:
+            byte = (number >> shift) & 255
+            count[byte] += 1
+
+        for i in range(1, 256):
+            count[i] += count[i - 1]
+
+        for i in range(len(numbers) - 1, -1, -1):
+
+            number = numbers[i]
+            byte = (number >> shift) & 255
+
+            count[byte] -= 1
+            output[count[byte]] = number
+
+        numbers = output
+
+    result = []
+
+    for number in numbers:
+        result.append(number_to_ip(number))
+
+    return result
+
+
+ips = [
+    "192.168.1.10",
+    "10.0.0.1",
+    "192.168.1.2",
+    "8.8.8.8",
+    "10.0.0.5",
+    "192.168.1.1"
+]
+
+sorted_ips = radix_sort_ips(ips)
+
+print("\nIP-адреса после Radix Sort:")
+
+for ip in sorted_ips:
+    print(ip)
