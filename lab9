@@ -1,0 +1,61 @@
+# Задача A
+activities = [(1, 4), (3, 5), (0, 6), (5, 7), (3, 8), (5, 9), (6, 10), (8, 11), (8, 12), (2, 13), (12, 14)]
+
+sorted_activities = sorted(activities, key=lambda x: x[1])
+
+selected_activities = []
+last_end_time = -1
+
+for act in sorted_activities:
+    start, end = act
+    if start >= last_end_time:
+        selected_activities.append(act)
+        last_end_time = end
+
+print("Задача A: Максимальное количество активностей")
+print("Выбранные активности:", selected_activities)
+print("Их количество:", len(selected_activities))
+print("-" * 50)
+
+#Задача C
+cables = [4, 3, 2, 6]
+total_cost = 0
+
+while len(cables) > 1:
+    min1 = min(cables)
+    cables.remove(min1)
+
+    min2 = min(cables)
+    cables.remove(min2)
+
+    connection_cost = min1 + min2
+    total_cost += connection_cost
+
+    cables.append(connection_cost)
+
+print("Задача C: Минимальная стоимость соединения кабелей")
+print("Исходные кабели: [4, 3, 2, 6]")
+print("Минимальная общая стоимость:", total_cost)
+print("-" * 50)
+
+# Задача D
+cities = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+radius = 2
+
+cities.sort()
+
+towers = []
+i = 0
+
+while i < len(cities):
+    tower_pos = cities[i] + radius
+    towers.append(tower_pos)
+
+    while i < len(cities) and cities[i] <= tower_pos + radius:
+        i += 1
+
+print("Задача D: Минимальное количество вышек связи")
+print("Исходные города:", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+print("Радиус вышки:", radius)
+print("Минимальное количество вышек:", len(towers))
+print("Оптимальные позиции вышек:", towers)
