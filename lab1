@@ -1,0 +1,107 @@
+import random
+import time
+
+products = []
+for i in range(1, 1000001):
+    products.append({"id": i, "name": f"Товар{i}"})
+
+print(f"Сгенерировано {len(products)} товаров\n")
+
+
+def lin_search(products, target_id):
+    for product in products:
+        if product["id"] == target_id:
+            return True
+    return False
+
+
+def bin_search(products, target_id):
+    left, right = 0, len(products) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if products[mid]["id"] == target_id:
+            return True
+        elif products[mid]["id"] < target_id:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return False
+
+
+def exp_search(products, target_id):
+    n = len(products)
+    if products[0]["id"] == target_id:
+        return True
+
+    i = 1
+    while i < n and products[i]["id"] <= target_id:
+        i *= 2
+
+    left, right = i // 2, min(i, n - 1)
+    while left <= right:
+        mid = (left + right) // 2
+        if products[mid]["id"] == target_id:
+            return True
+        elif products[mid]["id"] < target_id:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return False
+
+
+def jump_search(products, target_id):
+    n = len(products)
+    if n == 0:
+        return False
+
+    step = int(n ** 0.5)
+    prev = 0
+
+    while products[min(step, n) - 1]["id"] < target_id:
+        prev = step
+        step += int(n ** 0.5)
+        if prev >= n:
+            return False
+
+    while prev < min(step, n):
+        if products[prev]["id"] == target_id:
+            return True
+        prev += 1
+
+    return False
+
+
+test = [
+    products[0]["id"],
+    products[len(products) // 2]["id"],
+    products[-1]["id"],
+    products[random.randint(0, 999999)]["id"],
+    999999999
+]
+
+test_names = ["Первый", "Средний", "Последний", "Случайный", "Отсутствующий"]
+
+algorithms = {
+    "Линейный": lin_search,
+    "Бинарный": bin_search,
+    "Экспоненциальный": exp_search,
+    "Прыжковый": jump_search
+}
+
+for algo_name, algo_func in algorithms.items():
+    print(f"{algo_name} поиск:")
+
+    for i, target_id in enumerate(test):
+        start = time.perf_counter()
+        algo_func(products, target_id)
+        elapsed = time.perf_counter() - start
+
+        print(f"  {test_names[i]} ({target_id}): {elapsed:.6f} сек")
+
+    print()
+
+print("Выводы:")
+print("1. Линейный поиск - самый медленный, особенно для больших данных O(N)")
+print("2. Бинарный поиск - быстрый и стабильный для любых отсортированных данных O(log N)")
+print("3. Экспоненциальный - хорош, когда элемент ближе к началу массива О(log N)")
+print("4. Прыжковый поиск - быстрее линейного O(√N), но медленнее бинарного")
