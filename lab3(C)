@@ -1,0 +1,36 @@
+def longest_palindrome(s):
+    counts = {}
+    for char in s:
+        counts[char] = counts.get(char, 0) + 1
+
+    length = 0
+    has_odd = False
+
+    for count in counts.values():
+        length += (count // 2) * 2
+        if count % 2 != 0:
+            has_odd = True
+
+    if has_odd:
+        length += 1
+
+    return length
+
+
+print("\nЗадача C:")
+test_cases_c = [
+    ("aAbBABba", 8),
+    ("abcdefghijklmnoPQrstuvwxyz", 1),
+    ("wasitacaroracatisaw", 19),
+    ("bbbabab", 7),
+    ("abcdeedcba", 10),
+    ("looooooongestpalindrOme", 13),
+    ("abcdeedcbaxyz", 11),
+    ("abbbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbabbab",
+     1122)
+]
+
+for s, expected in test_cases_c:
+    res = longest_palindrome(s)
+    status = "Да:" if res == expected else "Нет:"
+    print(f"{status} '{s[:20]}...' -> {res} (ожид. {expected})")
